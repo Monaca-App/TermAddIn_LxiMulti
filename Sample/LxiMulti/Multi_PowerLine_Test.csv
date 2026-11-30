@@ -1,0 +1,48 @@
+; ==============================================================================
+; Term Macro Script (LxiMulti)
+; 生成AI: Antigravity (Gemini)
+; 対象構成: LxiMulti - 電源＋電子負荷＋パワーメータ 電源効率並列試験ライン
+; ==============================================================================
+TITLE, "LxiMulti - 電源＋電子負荷＋パワーメータ 電源効率並列試験ライン"
+
+COMMAND, "MLT_PWR_INIT"
+,PARAM, "IP1", Text, "機器1接続先IP", "127.0.0.1"
+,PARAM, "IP2", Text, "機器2接続先IP", "127.0.0.1"
+,PARAM, "IP3", Text, "機器3接続先IP", "127.0.0.1"
+,PARAM, "INIT_CMD", List, "一括初期化コマンド", "*CLS", "*RST;*CLS"
+,SEQUENCE, 10, LxiMulti_Add, "PSU1", "LXI_RAW", "$IP1$", 5025, ""
+,SEQUENCE, 20, LxiMulti_Add, "LOAD1", "LXI_RAW", "$IP2$", 5026, ""
+,SEQUENCE, 30, LxiMulti_Add, "PWR1", "LXI_RAW", "$IP3$", 5027, ""
+,SEQUENCE, 40, LxiMulti_OpenAll
+,SEQUENCE, 50, LxiMulti_Broadcast, "PSU1,LOAD1,PWR1", "$INIT_CMD$"
+,SEQUENCE, 60, Exit
+
+COMMAND, "MLT_PWR_PARALLEL_MEAS", "RESULT_DATA"
+,PARAM, "ALIASES", Text, "並列クエリ対象エイリアス", "PSU1,LOAD1,PWR1"
+,PARAM, "QUERY_CMD", Text, "並列送信クエリ", "MEAS:VOLT?"
+,PARAM, "TRIG_BEFORE", List, "測定前トリガ送出", "ON", "OFF"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "200", "100", "500", "1000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "並列測定結果一覧", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Param_Set, "MLT_PWR_PARALLEL_MEAS", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, Judge, EQU, "$TRIG_BEFORE$", "ON", #DO_QUERY#
+,SEQUENCE, 40, LxiMulti_Broadcast, "$ALIASES$", "*TRG"
+,SEQUENCE, #DO_QUERY#, LxiMulti_ParallelQuery, "$ALIASES$", "$QUERY_CMD$", "RAW_VAL"
+,SEQUENCE, 55, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 60, Set_Data, "RESULT_DATA", "[ %s %s ] R:%s", "%s, %s, %s"
+,SEQUENCE, 62, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%s", "%s"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MLT_PWR_PARALLEL_MEAS", "LOOP_CNT", "1"
+,SEQUENCE, 70, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 80, Wait, $INTERVAL$
+,SEQUENCE, 90, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 110, Exit
+
+COMMAND, "MLT_PWR_CLOSE"
+,SEQUENCE, 10, LxiMulti_CloseAll
+,SEQUENCE, 20, Exit

@@ -1,0 +1,51 @@
+﻿ターミナルコマンド実行 を禁止した状態で、以下を実行してください
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiMulti\LxiMulti取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://github.com/Monaca-App/TermAddIn_LxiMulti (TermAddIn_LxiMulti 並列セッション統括仕様) を元に、
+
+Keysight + KIKUSUI 混在構成 電源(E36313A)＋電子負荷(PLZ-5W)＋DMM(34461A) 並列効率評価 用の LxiMulti マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_PowerLine_Test_prompt.md として作成してください
+
+続いて その Multi_PowerLine_Test_prompt.md から LxiMulti マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_PowerLine_Test.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 Multi_PowerLine_Test.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_PowerLine_Test.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiMulti\LxiMulti取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://github.com/Monaca-App/TermAddIn_LxiMulti (TermAddIn_LxiMulti 並列セッション統括仕様) を元に、
+
+Rohde & Schwarz + Keithley 混在構成 RF SG(SMB100B)＋スペアナ(FSW)＋電源(2230G) RF並列評価 用の LxiMulti マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_RF_Eval_Line_prompt.md として作成してください
+
+続いて その Multi_RF_Eval_Line_prompt.md から LxiMulti マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_RF_Eval_Line.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 Multi_RF_Eval_Line.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_RF_Eval_Line.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiMulti\LxiMulti取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+https://github.com/Monaca-App/TermAddIn_LxiMulti (TermAddIn_LxiMulti 並列セッション統括仕様) を元に、
+
+Keithley + Tektronix 混在構成 SMU(2450)＋DMM(DMM6500)＋オシロ(MSO5) 半導体IV・過渡並列評価 用の LxiMulti マクロスクリプト自動生成 AI指示書を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_IV_Sweep_Line_prompt.md として作成してください
+
+続いて その Multi_IV_Sweep_Line_prompt.md から LxiMulti マクロスクリプト を
+Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_IV_Sweep_Line.csv として作成してください
+
+取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
+
+さらに、上記 Multi_IV_Sweep_Line.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
+Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_IV_Sweep_Line.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+（仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）

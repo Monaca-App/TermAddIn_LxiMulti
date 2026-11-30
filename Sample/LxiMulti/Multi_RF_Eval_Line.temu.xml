@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<TermEmulatorProfile Version="1.0">
+  <Channel ChannelId="0" Enabled="true" Name="SG1 (LxiVxi11 127.0.0.1:111)" Mode="TcpServerDevice" ProtocolKey="LxiVxi11" ShareGlobalMemory="true">
+    <EndpointA PortName="COM10" BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" ListenAddress="127.0.0.1" Port="111" PipeName="TermEmulatorPipe0" />
+    <EndpointB TargetHost="127.0.0.1" TargetPort="111" TargetPortName="COM20" TargetBaudRate="9600" />
+    <Framing DelimiterMode="Lf" IdleTimeoutMs="20" FixedFrameLength="8" CustomDelimiterHex="0A" EncodingName="ASCII" DefaultTerminator="\n" DefaultChecksum="None" />
+    <ProtocolOptions>
+      <ProtocolOption Key="BaseDelayMs" Value="5" />
+      <ProtocolOption Key="DefaultStb" Value="16" />
+      <ProtocolOption Key="DualStackIpv6" Value="true" />
+      <ProtocolOption Key="IdnResponse" Value="Monaca,LXI-SG1,SN0020,0.9.0" />
+      <ProtocolOption Key="SubAddress" Value="inst0" />
+    </ProtocolOptions>
+    <Rules>
+      <Rule RuleId="r001" Enabled="true" Name="IDN Query" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="Monaca,LXI-SG1,SN0020,0.9.0" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="r002" Enabled="true" Name="Measurement Query" Priority="20" PatternType="ContainsAscii" MatchPattern="?" CaseSensitive="false" ReplyPayload="$RANDF:2.449990,2.450010$E+09" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+    </Rules>
+    <FaultInjection Enabled="false" Direction="TxOnly" BaseLatencyMs="20" JitterMs="5" ChunkSplitEnabled="false" ChunkSizeBytes="16" InterChunkGapMs="10" DropTrigger="EveryNPackets" DropEveryN="10" DropPercent="5" CorruptTrigger="EveryNPackets" CorruptKind="InvertLastTwoBytes" CorruptEveryN="10" CorruptPercent="5" DisconnectEveryNPackets="0" DisconnectHoldMs="500" />
+    <PeriodicEmit PeriodicEnabled="false" IntervalMs="2000" PeriodicPayload="2450000000" PeriodicIsHex="false" AppendChecksum="None" AppendTerminator="true" ScenarioEnabled="false" ScenarioLoop="true" />
+  </Channel>
+  <Channel ChannelId="1" Enabled="true" Name="SA1 (LxiHiSlip 127.0.0.1:4880)" Mode="TcpServerDevice" ProtocolKey="LxiHiSlip" ShareGlobalMemory="true">
+    <EndpointA PortName="COM11" BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" ListenAddress="127.0.0.1" Port="4880" PipeName="TermEmulatorPipe1" />
+    <EndpointB TargetHost="127.0.0.1" TargetPort="4880" TargetPortName="COM21" TargetBaudRate="9600" />
+    <Framing DelimiterMode="Lf" IdleTimeoutMs="20" FixedFrameLength="8" CustomDelimiterHex="0A" EncodingName="ASCII" DefaultTerminator="\n" DefaultChecksum="None" />
+    <ProtocolOptions>
+      <ProtocolOption Key="BaseDelayMs" Value="5" />
+      <ProtocolOption Key="DefaultStb" Value="16" />
+      <ProtocolOption Key="DualStackIpv6" Value="true" />
+      <ProtocolOption Key="IdnResponse" Value="Monaca,LXI-SA1,SN0021,0.9.0" />
+      <ProtocolOption Key="SubAddress" Value="hislip0" />
+    </ProtocolOptions>
+    <Rules>
+      <Rule RuleId="r001" Enabled="true" Name="IDN Query" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="Monaca,LXI-SA1,SN0021,0.9.0" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="r002" Enabled="true" Name="Measurement Query" Priority="20" PatternType="ContainsAscii" MatchPattern="?" CaseSensitive="false" ReplyPayload="-$RANDF:12.20,12.80$" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+    </Rules>
+    <FaultInjection Enabled="false" Direction="TxOnly" BaseLatencyMs="20" JitterMs="5" ChunkSplitEnabled="false" ChunkSizeBytes="16" InterChunkGapMs="10" DropTrigger="EveryNPackets" DropEveryN="10" DropPercent="5" CorruptTrigger="EveryNPackets" CorruptKind="InvertLastTwoBytes" CorruptEveryN="10" CorruptPercent="5" DisconnectEveryNPackets="0" DisconnectHoldMs="500" />
+    <PeriodicEmit PeriodicEnabled="false" IntervalMs="2000" PeriodicPayload="-12.50" PeriodicIsHex="false" AppendChecksum="None" AppendTerminator="true" ScenarioEnabled="false" ScenarioLoop="true" />
+  </Channel>
+  <Channel ChannelId="2" Enabled="true" Name="SW1 (LxiRaw 127.0.0.1:5025)" Mode="TcpServerDevice" ProtocolKey="LxiRaw" ShareGlobalMemory="true">
+    <EndpointA PortName="COM12" BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" ListenAddress="127.0.0.1" Port="5025" PipeName="TermEmulatorPipe2" />
+    <EndpointB TargetHost="127.0.0.1" TargetPort="5025" TargetPortName="COM22" TargetBaudRate="9600" />
+    <Framing DelimiterMode="Lf" IdleTimeoutMs="20" FixedFrameLength="8" CustomDelimiterHex="0A" EncodingName="ASCII" DefaultTerminator="\n" DefaultChecksum="None" />
+    <ProtocolOptions>
+      <ProtocolOption Key="BaseDelayMs" Value="5" />
+      <ProtocolOption Key="DefaultStb" Value="16" />
+      <ProtocolOption Key="DualStackIpv6" Value="true" />
+      <ProtocolOption Key="IdnResponse" Value="Monaca,LXI-SW1,SN0022,0.9.0" />
+      <ProtocolOption Key="SubAddress" Value="" />
+    </ProtocolOptions>
+    <Rules>
+      <Rule RuleId="r001" Enabled="true" Name="IDN Query" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="Monaca,LXI-SW1,SN0022,0.9.0" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="r002" Enabled="true" Name="Measurement Query" Priority="20" PatternType="ContainsAscii" MatchPattern="?" CaseSensitive="false" ReplyPayload="+$RANDF:3.2950,3.3050$E+00" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+    </Rules>
+    <FaultInjection Enabled="false" Direction="TxOnly" BaseLatencyMs="20" JitterMs="5" ChunkSplitEnabled="false" ChunkSizeBytes="16" InterChunkGapMs="10" DropTrigger="EveryNPackets" DropEveryN="10" DropPercent="5" CorruptTrigger="EveryNPackets" CorruptKind="InvertLastTwoBytes" CorruptEveryN="10" CorruptPercent="5" DisconnectEveryNPackets="0" DisconnectHoldMs="500" />
+    <PeriodicEmit PeriodicEnabled="false" IntervalMs="2000" PeriodicPayload="+3.3000E+00" PeriodicIsHex="false" AppendChecksum="None" AppendTerminator="true" ScenarioEnabled="false" ScenarioLoop="true" />
+  </Channel>
+</TermEmulatorProfile>

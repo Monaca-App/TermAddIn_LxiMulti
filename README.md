@@ -11,31 +11,31 @@
 [![Excel](https://img.shields.io/badge/Excel-2016%20%2F%202019%20%2F%202021%20%2F%20M365-green.svg)](https://www.microsoft.com/excel)
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple.svg)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-TermAddIn%20Extension-orange.svg)]()
-[![Status](https://img.shields.io/badge/Status-Planning%20(Phase%203)-yellow.svg)]()
+[![Status](https://img.shields.io/badge/Status-Released-brightgreen.svg)]()
 
 ## 📖 概要
 
 **TermAddIn_LxiMulti** は、Excel 総合通信アドイン **TermAddIn** 上で動作する **複数 LXI 計測器の同時セッション保持・エイリアス管理・一斉送信・並列クエリ統括専用エクステンション（`TermAnalysis.LxiMulti`）** です。
 
-「直流電源（`PSU1`）＋ デジタルマルチメータ（`DMM1`）＋ オシロスコープ（`OSC1`）」のように複数の LAN 計測器を組み合わせた自動検査ラインにおいて、 **1 つの `Term` タスク（単一シーケンス空間）内で複数台のセッションをエイリアス名付きで同時保持し、`Task.WhenAll` による真の並列測定・一斉トリガ・結果一括セル展開** を実現します。
+「直流電源（`PSU1`）＋ デジタルマルチメータ（`DMM1`）＋ オシロスコープ（`OSC1`）」のように複数の LAN 計測器を組み合わせた自動検査ラインにおいて、 **1 つの `Term` タスク（単一シーケンス空間）内で複数台のセッションをエイリアス名付きで同時保持し、`Task.WhenAll` による並列測定・一斉トリガ・指定順固定での結果集約** を実現します。
 
 > [!NOTE]
-> **提供ステータスおよび利用前提（企画中・Phase 3 リリース予定）**  
-> 本エクステンションは現在 **企画・設計段階（Phase 3 実装予定）** であり、[TermAddIn 本体](https://github.com/Monaca-App/TermAddIn) および導入済みの基本通信拡張（[LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw) / [LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11) / [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) のいずれか 1 つ以上）と組み合わせて動作する独立運用拡張として提供予定です。  
-> 予定価格は **`TermAddIn_LxiMulti` 個別ライセンス（一括 ¥32,000 / 月額 ¥3,000 / 週額 ¥1,000・税別・予定）** を想定しています（ライセンス未配置時は 10 分間の期間限定試用モードで動作予定）。
+> **提供ステータスおよび利用前提（実装済み・リリース版）**  
+> 本エクステンションは [TermAddIn 本体](https://github.com/Monaca-App/TermAddIn) および導入済みの基本通信拡張（[LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw) / [LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11) / [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) のいずれか 1 つ以上）と組み合わせて動作する独立運用拡張として提供しています。  
+> ライセンスは **`TermAddIn_LxiMulti` 個別ライセンス（一括 ¥32,000 / 月額 ¥3,000 / 週額 ¥1,000・税別）** です（ライセンス未配置時は 10 分間の期間限定試用モードで動作します）。
 
 ---
 
 ## ✨ 主な機能・特徴
 
 1. **エイリアス名による複数 LXI 計測器の一元管理（プロトコル混在可）**
-   * 共通契約 `ILxiTransportClient` 経由で、導入済みの `LxiRaw` / `LxiVxi11` / `LxiHiSlip` をエイリアス名（`PSU1`, `DMM1`, `OSC1` 等）で束ねて同時保持。一括並列オープン（`LxiMulti_OpenAll`）および一括クローズ（`LxiMulti_CloseAll`）が可能です。
+   * 共通契約 `ILxiTransportClient` 経由で、導入済みの `LxiRaw` / `LxiVxi11` / `LxiHiSlip` をエイリアス名（`PSU1`, `DMM1`, `OSC1` 等）で束ねて同時保持。一括順次オープン（`LxiMulti_OpenAll`・失敗時全ロールバック保護付き）および一括クローズ（`LxiMulti_CloseAll`）が可能です。
 2. **一斉送信（`Broadcast`）＆ 同時並列クエリ（`ParallelQuery`）によるタクトタイム短縮**
-   * 複数機器への一斉トリガ・出力 ON/OFF（`LxiMulti_Broadcast`）や、`Task.WhenAll` による複数機器同時並列クエリ（`LxiMulti_ParallelQuery`）と指定セル範囲への一括展開により、自動検査ラインの測定時間を大幅に短縮します。
+   * 指定エイリアス一覧（または `"ALL"`）への一斉トリガ・出力 ON/OFF（`LxiMulti_Broadcast`）や、`Task.WhenAll` による複数機器同時並列クエリ（`LxiMulti_ParallelQuery`、指定順固定の `alias=response;...` 形式返却）により、自動検査ラインの測定時間を大幅に短縮します。
 3. **10 タスク上限（`P1`〜`P10`）やウィンドウ乱立からの解放**
-   * 1 画面・1 ワーク空間内で複数チャネルを動的登録できるため、計測器台数が増えても画面や設定テーブル（`Setting.xml`）が分散しません。
-4. **`TermEmulator` マルチ LXI プリセットによる実機なし並列検証**
-   * **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の複数チャネル同時稼働機能（電源 `5025`・DMM `5026`・オシロ `5027` 等のワンクリック同時起動プリセット）により、ノート PC 1 台で並列クエリ・一斉トリガの動作を即座に検証できます。
+   * 1 画面・1 ワーク空間内で複数チャネルを `LxiMulti_Add` で動的登録できるため、計測器台数が増えても画面や設定ファイルが分散しません。
+4. **`TermEmulator` 複数チャネルによる実機なし並列検証**
+   * **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** で複数チャネル（例: ポート `5025`・`5026`・`5027`）を同時起動し、`LxiMulti_Add` で登録することで、ノート PC 1 台で並列クエリ・一斉トリガの動作を検証できます。
 
 ---
 
@@ -57,18 +57,32 @@
 
 ---
 
-## 🔌 提供予定コマンド一覧（`LxiMulti_*`）
+## 🔌 提供コマンド一覧（`LxiMulti_*`）
 
 | コマンド名 | 主な役割・用途 |
 | :--- | :--- |
-| **`LxiMulti_Add`** | エイリアス名（例: `PSU1`, `DMM1`, `OSC1`）と接続先（IP・ポート・通信方式）を登録 |
+| **`LxiMulti_Add`** | エイリアス名（例: `PSU1`, `DMM1`, `OSC1`）と接続先（通信方式・ホスト・ポート・サブアドレス・タイムアウト）を登録 |
 | **`LxiMulti_Remove`** | 指定エイリアス名の機器登録を解除（接続中の場合は安全切断） |
-| **`LxiMulti_OpenAll`** | 登録済みの全 LXI 計測器を一括で並列オープン |
+| **`LxiMulti_OpenAll`** | 登録済みの全 LXI 計測器を順次一括オープン（失敗時は開いたセッションを全ロールバック切断） |
 | **`LxiMulti_CloseAll`** | 接続中の全 LXI 計測器を一括クローズ・リソース解放 |
-| **`LxiMulti_Send`** | エイリアス名を指定して個別機器へコマンドを非同期送信 |
+| **`LxiMulti_Send`** | エイリアス名を指定して個別機器へコマンドを送信 |
 | **`LxiMulti_Query`** | エイリアス名を指定して個別機器へコマンド送信＋応答取得 |
-| **`LxiMulti_Broadcast`** | グループ指定した複数機器へ同一コマンド（`*TRG`・出力 ON/OFF 等）を一斉送出 |
-| **`LxiMulti_ParallelQuery`** | 複数機器へ同時並列クエリ（`Task.WhenAll`）を発行し、全応答を一括回収して指定セル範囲へ展開 |
+| **`LxiMulti_Broadcast`** | 指定エイリアス一覧（または `"ALL"`）の複数機器へ同一コマンドを `Task.WhenAll` で並列一斉送出 |
+| **`LxiMulti_ParallelQuery`** | 指定エイリアス一覧（または `"ALL"`）へ同時並列クエリ（`Task.WhenAll`）を発行し、指定順固定の `alias=response;...` 形式で返却 |
+
+---
+
+## 📦 同梱サンプル資材（`Sample/LxiMulti/`）
+
+実機なしで即座に動作確認できる **4 点セット（Shift-JIS CSV マクロ・ActiveX ボタン付き Excel ブック・TermEmulator プロファイル・AI 自動生成プロンプト）** を全 3 構成分、および生成手順をまとめた指示書を **`Sample/LxiMulti/`** に同梱しています（インストール時は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\LxiMulti\` へ配置されます）。
+
+| 対象構成 | サンプルマクロ（CSV） | Excel サンプルブック | TermEmulator プロファイル | AI 自動生成プロンプト |
+| :--- | :--- | :--- | :--- | :--- |
+| **半導体 IV・過渡並列評価ライン** （SMU＋DMM＋オシロ） | [`Multi_IV_Sweep_Line.csv`](./Sample/LxiMulti/Multi_IV_Sweep_Line.csv) | [`Multi_IV_Sweep_Line.xlsx`](./Sample/LxiMulti/Multi_IV_Sweep_Line.xlsx) | [`Multi_IV_Sweep_Line.temu.xml`](./Sample/LxiMulti/Multi_IV_Sweep_Line.temu.xml) | [`Multi_IV_Sweep_Line_prompt.md`](./Sample/LxiMulti/Multi_IV_Sweep_Line_prompt.md) |
+| **電源効率並列試験ライン** （電源＋電子負荷＋パワーメータ） | [`Multi_PowerLine_Test.csv`](./Sample/LxiMulti/Multi_PowerLine_Test.csv) | [`Multi_PowerLine_Test.xlsx`](./Sample/LxiMulti/Multi_PowerLine_Test.xlsx) | [`Multi_PowerLine_Test.temu.xml`](./Sample/LxiMulti/Multi_PowerLine_Test.temu.xml) | [`Multi_PowerLine_Test_prompt.md`](./Sample/LxiMulti/Multi_PowerLine_Test_prompt.md) |
+| **RF 並列評価ライン** （SG＋スペアナ＋スイッチ） | [`Multi_RF_Eval_Line.csv`](./Sample/LxiMulti/Multi_RF_Eval_Line.csv) | [`Multi_RF_Eval_Line.xlsx`](./Sample/LxiMulti/Multi_RF_Eval_Line.xlsx) | [`Multi_RF_Eval_Line.temu.xml`](./Sample/LxiMulti/Multi_RF_Eval_Line.temu.xml) | [`Multi_RF_Eval_Line_prompt.md`](./Sample/LxiMulti/Multi_RF_Eval_Line_prompt.md) |
+
+* **AI 自動生成共通指示書**: [`Sample/LxiMulti/指示書.txt`](./Sample/LxiMulti/指示書.txt)
 
 ---
 
@@ -86,31 +100,28 @@
 
 ## 🔗 LAN（LXI 規格）独立エクステンション・ラインナップ
 
-| カテゴリ | エクステンション | 主な対象プロトコル・用途 | 予定価格（税別・一括） | ページ |
+| カテゴリ | エクステンション | 主な対象プロトコル・用途 | 価格（税別・一括） | ページ |
 | :---: | :--- | :--- | :---: | :---: |
 | **基本通信 ①** | **`TermAddIn_LxiRaw`** | SCPI Raw Socket (`5025`) ＋ バイナリブロック転送 | ¥32,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiRaw) |
 | **基本通信 ②** | **`TermAddIn_LxiVxi11`** | VXI-11 (ONC RPC / `111`) ＋ 帯域外 STB・Clear・Trigger・Lock | ¥49,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiVxi11) |
 | **基本通信 ③** | **`TermAddIn_LxiHiSlip`** | HiSLIP (`4880` / 2ch) ＋ LXI 1.6 TLS 2.0 高速波形転送 | ¥49,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiHiSlip) |
-| **LXI 拡張 ①** | **`TermAddIn_LxiEvent`** | LXI Event Messaging (UDP `5044` / TCP) ＆ Event Logs | ¥32,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiEvent) |
+| **LXI 拡張 ①** | **`TermAddIn_LxiEvent`** | LXI Event Messaging (UDP `5044`) ＆ Event Logs | ¥32,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiEvent) |
 | **LXI 拡張 ②** | **`TermAddIn_LxiSync`** | IEEE 1588 PTPv2 時刻同期監視 ＆ Wired Trigger Bus (WTB) | ¥49,000 | [詳細を見る](https://github.com/Monaca-App/TermAddIn_LxiSync) |
 | **運用拡張 ③** | **`TermAddIn_LxiMulti`** *(本ページ)* | 複数 LXI 計測器の同時セッション・エイリアス管理・並列クエリ | ¥32,000 | 本ページ |
 
 ---
 
-## 💳 ライセンス・予定価格プラン（TermAddIn_LxiMulti）
+## 💳 ライセンス・価格プラン（TermAddIn_LxiMulti）
 
-> [!NOTE]
-> **リリース準備中（予定価格）**  
-> 本エクステンションは Phase 3 として開発予定です。以下は設計検討段階の予定価格（税別）であり、正式リリース時にインストーラーおよびオンライン決済リンクを公開します。
-
-| プラン | 予定価格（税別） | ステータス |
+| プラン | 価格（税別） | ステータス |
 | :--- | :---: | :---: |
-| **一括購入（買い切りライセンス）**<br>無期限で永続利用できるライセンスです。 | **¥32,000** | 準備中（Phase 3 予定） |
-| **月額サブスクリプション**<br>月単位で利用できる定期プランです。 | **¥3,000** / 月 | 準備中（Phase 3 予定） |
-| **週額サブスクリプション**<br>短期評価や単発テスト向けのプランです。 | **¥1,000** / 週 | 準備中（Phase 3 予定） |
+| **一括購入（買い切りライセンス）**<br>無期限で永続利用できるライセンスです。 | **¥32,000** | 提供中 |
+| **月額サブスクリプション**<br>月単位で利用できる定期プランです。 | **¥3,000** / 月 | 提供中 |
+| **週額サブスクリプション**<br>短期評価や単発テスト向けのプランです。 | **¥1,000** / 週 | 提供中 |
 
-* ※ **ライセンスファイル名（予定）**: `TermAddIn_LxiMulti.License`
-* ※ **配置先**: `%USERPROFILE%\Desktop\Monaca\TermAddIn_LxiMulti.License`
+* ※ **ライセンスファイル名**: `TermAddIn_LxiMulti.License`
+* ※ **同梱サンプル**: サンプル CSV（`*.csv`）・生成 AI プロンプト（`*_prompt.md`）・ActiveX ボタン付き Excel サンプルブック（`*.xlsx`）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 3 構成）を標準同梱しています。
+* ※ **配置先**: `%USERPROFILE%\Desktop\Monaca\License\TermAddIn_LxiMulti.License`（または `%USERPROFILE%\Desktop\Monaca\TermAddIn_LxiMulti.License`）
 * ※ **ライセンス形態**: 1 ユーザー / 1 PC（ノードロック方式：`PC名` および `ログインユーザー名` に紐づけ）
 
 ---
