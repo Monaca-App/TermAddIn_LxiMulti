@@ -1,18 +1,18 @@
 ﻿# LxiMulti（マルチ LXI 計測器 並列・同時セッション統括）アドイン取扱説明書
 
-👉 [← TermAddIn_LxiMulti 製品トップに戻る](../README.md)  
-👉 [← プロパティ設定画面取扱説明書（共通）](../プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](../マクロスクリプト取扱説明書.Md)
+👉 [← TermAddIn_LxiMulti 製品トップに戻る](../../README.md)  
+👉 [← プロパティ設定画面取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/マクロスクリプト取扱説明書.Md)
 
 ---
 
-本書は、 **TermAddIn_LxiMulti** （`TermAnalysis.LxiMulti.dll`：複数 LXI 計測器の同時セッション保持・エイリアス管理・一斉送信・並列クエリ統括エクステンション）の **取扱説明書 兼 機能解説書** です。導入済みの LXI 基本通信拡張（[LxiRaw](../LxiRaw/LxiRaw取扱説明書.Md) / [LxiVxi11](../LxiVxi11/LxiVxi11取扱説明書.Md) / [LxiHiSlip](../LxiHiSlip/LxiHiSlip取扱説明書.Md) のいずれか 1 つ以上）と組み合わせて動作します。並列統括の仕組み解説、プロパティ設定画面の **「LXI Multi」タブ** 、 **TermEmulator マルチ LXI プリセット構成** 、および全 8 コマンドのリファレンスを 1 冊にまとめています。
+本書は、 **TermAddIn_LxiMulti** （`TermAnalysis.LxiMulti.dll`：複数 LXI 計測器の同時セッション保持・エイリアス管理・一斉送信・並列クエリ統括エクステンション）の **取扱説明書 兼 機能解説書** です。導入済みの LXI 基本通信拡張（[LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw/blob/main/Manual/LxiRaw/LxiRaw取扱説明書.Md) / [LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11/blob/main/Manual/LxiVxi11/LxiVxi11取扱説明書.Md) / [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip/blob/main/Manual/LxiHiSlip/LxiHiSlip取扱説明書.Md) のいずれか 1 つ以上）と組み合わせて動作します。並列統括の仕組み解説、プロパティ設定画面の **「LXI Multi」タブ** 、 **TermEmulator マルチ LXI プリセット構成** 、および全 8 コマンドのリファレンスを 1 冊にまとめています。
 
 * **必須拡張ライセンス**: **`TermAddIn_LxiMulti.License`** （組み込み先: `TermAnalysis.LxiMulti.dll`）
 
 
 ### 関連する公式規格・仕様書（外部リンク・連携アドイン）
 * [IVI Foundation 公式仕様ポータル（IVI-6.1 HiSLIP / VXI-11 / SCPI 規格）](https://www.ivifoundation.org/specifications/default.aspx) — 統括対象となる LXI / HiSLIP / VXI-11 / SCPI 関連の一次公式規格ポータルです。
-* **連携する基本通信アドインの取扱説明書**: [LxiRaw](../LxiRaw/LxiRaw取扱説明書.Md) ／ [LxiVxi11](../LxiVxi11/LxiVxi11取扱説明書.Md) ／ [LxiHiSlip](../LxiHiSlip/LxiHiSlip取扱説明書.Md)
+* **連携する基本通信アドインの取扱説明書**: [LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw/blob/main/Manual/LxiRaw/LxiRaw取扱説明書.Md) ／ [LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11/blob/main/Manual/LxiVxi11/LxiVxi11取扱説明書.Md) ／ [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip/blob/main/Manual/LxiHiSlip/LxiHiSlip取扱説明書.Md)
 ---
 
 ## 目次
@@ -50,7 +50,7 @@
 ### 設定の妥当性を判断するためのチェックポイント
 | 確認項目 | 項目の意味 | 設定値の目安・確認方法 |
 | :--- | :--- | :--- |
-| **前提となる基本通信アドイン** | 実際のプロトコル通信を担う下位の通信機能 | `LxiMulti` は束ねる役割のため、対象機器で使う **[LxiRaw](../LxiRaw/LxiRaw取扱説明書.Md) / [LxiVxi11](../LxiVxi11/LxiVxi11取扱説明書.Md) / [LxiHiSlip](../LxiHiSlip/LxiHiSlip取扱説明書.Md)** のいずれか 1 つ以上が導入・ライセンス認証されている必要があります。 |
+| **前提となる基本通信アドイン** | 実際のプロトコル通信を担う下位の通信機能 | `LxiMulti` は束ねる役割のため、対象機器で使う **[LxiRaw](https://github.com/Monaca-App/TermAddIn_LxiRaw/blob/main/Manual/LxiRaw/LxiRaw取扱説明書.Md) / [LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11/blob/main/Manual/LxiVxi11/LxiVxi11取扱説明書.Md) / [LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip/blob/main/Manual/LxiHiSlip/LxiHiSlip取扱説明書.Md)** のいずれか 1 つ以上が導入・ライセンス認証されている必要があります。 |
 | **エイリアス名** | 機器ごとの任意の識別名 | 用途や機器種別を判別しやすい英数字（例: `PSU1`, `DMM1`, `OSC1`）にします。既存名を再登録すると上書きされます。 |
 | **通信方式（プロトコル混在可）** | 各機器ごとにどの通信方式で繋ぐか | 1 台目は `LxiRaw`、2 台目は `LxiVxi11`、3 台目は `LxiHiSlip` のように **異なる方式の機器を混ぜて登録できます** 。 |
 | **エイリアス一覧指定** | 一斉送信・並列クエリの対象指定 | セミコロンまたはカンマ区切り（例: `"DMM1;DMM2;OSC1"`）または全対象の `"ALL"` を指定します（※グループ名指定機能はありません）。 |
