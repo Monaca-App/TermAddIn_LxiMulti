@@ -61,11 +61,11 @@
 
 TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「LXI Multi」タブ** が表示されます。
 
-![TermAddIn_LxiMulti 通信設定画面](https://github.com/Monaca-App/TermAddIn/raw/main/Manual/LxiMulti/images/term_properties_lximulti.svg)
+![TermAddIn_LxiMulti 通信設定画面](./Manual/LxiMulti/images/term_properties_lximulti.svg)
 
 * **複数 LXI 機器エイリアス管理**: 複数の LXI 計測器（Raw / VXI-11 / HiSLIP）に任意エイリアス名・接続先アドレス・プロトコル種別を一覧登録し、単一シーケンスから並列制御できます。
 * **一括接続・設定保存**: 登録済み機器リストの追加・編集・削除を行い、`[OK]` で設定を保存します。
-* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[LxiMulti アドイン取扱説明書](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/LxiMulti/LxiMulti取扱説明書.Md)** を参照してください。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[LxiMulti アドイン取扱説明書](./Manual/LxiMulti/LxiMulti取扱説明書.Md)** を参照してください。
 
 ---
 ## 🔌 提供コマンド一覧（`LxiMulti_*`）
