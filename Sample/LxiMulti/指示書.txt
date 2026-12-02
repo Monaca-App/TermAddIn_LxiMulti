@@ -1,10 +1,10 @@
 ﻿ターミナルコマンド実行 を禁止した状態で、以下を実行してください
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiMulti\LxiMulti取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiMulti\LxiMulti取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://github.com/Monaca-App/TermAddIn_LxiMulti (TermAddIn_LxiMulti 並列セッション統括仕様) を元に、
 
-Keysight + KIKUSUI 混在構成 電源(E36313A)＋電子負荷(PLZ-5W)＋DMM(34461A) 並列効率評価 用の LxiMulti マクロスクリプト自動生成 AI指示書を
+Keysight + KIKUSUI + YOKOGAWA 混在構成 電源(E36313A)＋電子負荷(PLZ-5W)＋パワーメータ(WT310E) 電源効率並列試験ライン 用の LxiMulti マクロスクリプト自動生成 AI指示書を
 Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_PowerLine_Test_prompt.md として作成してください
 
 続いて その Multi_PowerLine_Test_prompt.md から LxiMulti マクロスクリプト を
@@ -18,10 +18,10 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_PowerLine_Test.temu.xml 
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiMulti\LxiMulti取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiMulti\LxiMulti取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://github.com/Monaca-App/TermAddIn_LxiMulti (TermAddIn_LxiMulti 並列セッション統括仕様) を元に、
 
-Rohde & Schwarz + Keithley 混在構成 RF SG(SMB100B)＋スペアナ(FSW)＋電源(2230G) RF並列評価 用の LxiMulti マクロスクリプト自動生成 AI指示書を
+Rohde & Schwarz + Pickering 混在構成 RF SG(SMB100B)＋スペアナ(FSW)＋スイッチ(LXI Switch) RF並列評価ライン 用の LxiMulti マクロスクリプト自動生成 AI指示書を
 Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_RF_Eval_Line_prompt.md として作成してください
 
 続いて その Multi_RF_Eval_Line_prompt.md から LxiMulti マクロスクリプト を
@@ -35,7 +35,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiMulti\Sample\Multi_RF_Eval_Line.temu.xml (T
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiMulti\LxiMulti取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiMulti\LxiMulti取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://github.com/Monaca-App/TermAddIn_LxiMulti (TermAddIn_LxiMulti 並列セッション統括仕様) を元に、
 
 Keithley + Tektronix 混在構成 SMU(2450)＋DMM(DMM6500)＋オシロ(MSO5) 半導体IV・過渡並列評価 用の LxiMulti マクロスクリプト自動生成 AI指示書を

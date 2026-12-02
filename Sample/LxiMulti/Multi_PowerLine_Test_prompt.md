@@ -11,7 +11,7 @@
 
 1. **システム文法・構文規約（最優先遵守）**
    * `Manual/Apr/TermAddIn/マクロスクリプト取扱説明書.Md`
-   * `Manual/Apr/TermAddIn/LxiMulti/LxiMulti取扱説明書.Md`（および配下の各コマンドリファレンス）
+   * `Manual/Apr/TermAddIn/LXI/LxiMulti/LxiMulti取扱説明書.Md`（および配下の各コマンドリファレンス）
    * `Manual/Apr/TermEmulator/TermEmulator操作説明書.Md`（TermEmulator 仮想スレーブ設定・.temu.xml プロファイル仕様）
 2. **対象機器マニュアル（LXI / SCPI 仕様）**
    * TermAddIn_LxiMulti 並列セッション統括仕様
@@ -34,7 +34,7 @@
 
 ## 📐 3. 実装すべき COMMAND 構成と仕様
 
-* `MLT_PWR_INIT`: `LxiMulti_Add` で 3 台の `LXI_RAW` 機器（`PSU1`, `LOAD1`, `PWR1`）をエイリアス登録し、`LxiMulti_OpenAll` で順次一括オープン。
+* `MLT_PWR_INIT`: `LxiMulti_Add` で 3 台の `LxiRaw` 機器（`PSU1`, `LOAD1`, `PWR1`）をエイリアス登録し、`LxiMulti_OpenAll` で順次一括オープン。
 * `MLT_PWR_PARALLEL_MEAS`: `LxiMulti_Broadcast "*TRG"` ➔ `LxiMulti_ParallelQuery`（一時 `Work` 変数 `RAW_VAL` 格納）➔ `Judge` 分岐＋`Set_Data`（`[ %s %s ] R:%s` / `R:%s`）で `RESULT_DATA` へ回数分の行とタイムスタンプを蓄積出力（`COUNT` / `INTERVAL` / `TIMESTAMP_EN` 対応）。
 * `MLT_PWR_CLOSE`: `LxiMulti_CloseAll`。
 
@@ -42,7 +42,7 @@
 
 ## 🖥️ 4. TermEmulator 対向シミュレータ（Multi_PowerLine_Test.temu.xml）作成仕様
 
-実機なしで Multi_PowerLine_Test.csv の全コマンドを E2E 検証できるよう、`Manual/Apr/TermEmulator/TermEmulator操作説明書.Md` および `Manual/Apr/TermAddIn/LxiMulti/LxiMulti取扱説明書.Md`（TermEmulator 仮想スレーブ設定）に準拠した対向プロファイル **Multi_PowerLine_Test.temu.xml** （TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF）を併せて作成してください。
+実機なしで Multi_PowerLine_Test.csv の全コマンドを E2E 検証できるよう、`Manual/Apr/TermEmulator/TermEmulator操作説明書.Md` および `Manual/Apr/TermAddIn/LXI/LxiMulti/LxiMulti取扱説明書.Md`（TermEmulator 仮想スレーブ設定）に準拠した対向プロファイル **Multi_PowerLine_Test.temu.xml** （TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF）を併せて作成してください。
 
 * **共通必須構成**:
   1. <Channel>（対象プロトコルキー、待受アドレス 127.0.0.1、対象ポート／マルチキャスト設定、Enabled="true"）

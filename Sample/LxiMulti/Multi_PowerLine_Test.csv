@@ -10,9 +10,9 @@ COMMAND, "MLT_PWR_INIT"
 ,PARAM, "IP2", Text, "機器2接続先IP", "127.0.0.1"
 ,PARAM, "IP3", Text, "機器3接続先IP", "127.0.0.1"
 ,PARAM, "INIT_CMD", List, "一括初期化コマンド", "*CLS", "*RST;*CLS"
-,SEQUENCE, 10, LxiMulti_Add, "PSU1", "LXI_RAW", "$IP1$", 5025, ""
-,SEQUENCE, 20, LxiMulti_Add, "LOAD1", "LXI_RAW", "$IP2$", 5026, ""
-,SEQUENCE, 30, LxiMulti_Add, "PWR1", "LXI_RAW", "$IP3$", 5027, ""
+,SEQUENCE, 10, LxiMulti_Add, "PSU1", "LxiRaw", "$IP1$", 5025, ""
+,SEQUENCE, 20, LxiMulti_Add, "LOAD1", "LxiRaw", "$IP2$", 5026, ""
+,SEQUENCE, 30, LxiMulti_Add, "PWR1", "LxiRaw", "$IP3$", 5027, ""
 ,SEQUENCE, 40, LxiMulti_OpenAll
 ,SEQUENCE, 50, LxiMulti_Broadcast, "PSU1,LOAD1,PWR1", "$INIT_CMD$"
 ,SEQUENCE, 60, Exit

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <TermEmulatorProfile Version="1.0">
   <Channel ChannelId="0" Enabled="true" Name="PSU1 (LxiRaw 127.0.0.1:5025)" Mode="TcpServerDevice" ProtocolKey="LxiRaw" ShareGlobalMemory="true">
     <EndpointA PortName="COM10" BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" ListenAddress="127.0.0.1" Port="5025" PipeName="TermEmulatorPipe0" />

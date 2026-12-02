@@ -10,9 +10,9 @@ COMMAND, "MLT_RF_INIT"
 ,PARAM, "IP2", Text, "機器2接続先IP", "127.0.0.1"
 ,PARAM, "IP3", Text, "機器3接続先IP", "127.0.0.1"
 ,PARAM, "INIT_CMD", List, "一括初期化コマンド", "*CLS", "*RST;*CLS"
-,SEQUENCE, 10, LxiMulti_Add, "SG1", "LXI_VXI11", "$IP1$", 111, "inst0"
-,SEQUENCE, 20, LxiMulti_Add, "SA1", "LXI_HISLIP", "$IP2$", 4880, "hislip0"
-,SEQUENCE, 30, LxiMulti_Add, "SW1", "LXI_RAW", "$IP3$", 5025, ""
+,SEQUENCE, 10, LxiMulti_Add, "SG1", "LxiVxi11", "$IP1$", 111, "inst0"
+,SEQUENCE, 20, LxiMulti_Add, "SA1", "LxiHiSlip", "$IP2$", 4880, "hislip0"
+,SEQUENCE, 30, LxiMulti_Add, "SW1", "LxiRaw", "$IP3$", 5025, ""
 ,SEQUENCE, 40, LxiMulti_OpenAll
 ,SEQUENCE, 50, LxiMulti_Broadcast, "SG1,SA1,SW1", "$INIT_CMD$"
 ,SEQUENCE, 60, Exit
