@@ -10,6 +10,8 @@
       <ProtocolOption Key="DualStackIpv6" Value="true" />
       <ProtocolOption Key="IdnResponse" Value="Monaca,LXI-SMU1,SN0030,0.9.0" />
       <ProtocolOption Key="SubAddress" Value="" />
+      <ProtocolOption Key="EnableAdvertiser" Value="true" />
+      <ProtocolOption Key="AdvertiserHttpPort" Value="8080" />
     </ProtocolOptions>
     <Rules>
       <Rule RuleId="r001" Enabled="true" Name="IDN Query" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="Monaca,LXI-SMU1,SN0030,0.9.0" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
@@ -28,6 +30,8 @@
       <ProtocolOption Key="DualStackIpv6" Value="true" />
       <ProtocolOption Key="IdnResponse" Value="Monaca,LXI-DMM1,SN0031,0.9.0" />
       <ProtocolOption Key="SubAddress" Value="" />
+      <ProtocolOption Key="EnableAdvertiser" Value="true" />
+      <ProtocolOption Key="AdvertiserHttpPort" Value="8081" />
     </ProtocolOptions>
     <Rules>
       <Rule RuleId="r001" Enabled="true" Name="IDN Query" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="Monaca,LXI-DMM1,SN0031,0.9.0" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
@@ -46,6 +50,8 @@
       <ProtocolOption Key="DualStackIpv6" Value="true" />
       <ProtocolOption Key="IdnResponse" Value="Monaca,LXI-OSC1,SN0032,0.9.0" />
       <ProtocolOption Key="SubAddress" Value="hislip0" />
+      <ProtocolOption Key="EnableAdvertiser" Value="true" />
+      <ProtocolOption Key="AdvertiserHttpPort" Value="8082" />
     </ProtocolOptions>
     <Rules>
       <Rule RuleId="r001" Enabled="true" Name="IDN Query" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="Monaca,LXI-OSC1,SN0032,0.9.0" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
