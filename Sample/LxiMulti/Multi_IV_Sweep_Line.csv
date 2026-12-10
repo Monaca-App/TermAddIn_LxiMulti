@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Term Macro Script (LxiMulti)
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象構成: LxiMulti - SMU(2450)＋DMM(DMM6500)＋オシロ(MSO5) 半導体IV・過渡並列評価
 ; ==============================================================================
 TITLE, "LxiMulti - SMU(2450)＋DMM(DMM6500)＋オシロ(MSO5) 半導体IV・過渡並列評価"
@@ -10,6 +10,7 @@ COMMAND, "MLT_IV_INIT"
 ,PARAM, "IP2", Text, "機器2接続先IP", "127.0.0.1"
 ,PARAM, "IP3", Text, "機器3接続先IP", "127.0.0.1"
 ,PARAM, "INIT_CMD", List, "一括初期化コマンド", "*CLS", "*RST;*CLS"
+
 ,SEQUENCE, 10, LxiMulti_Add, "SMU1", "LxiRaw", "$IP1$", 5025, ""
 ,SEQUENCE, 20, LxiMulti_Add, "DMM1", "LxiRaw", "$IP2$", 5026, ""
 ,SEQUENCE, 30, LxiMulti_Add, "OSC1", "LxiHiSlip", "$IP3$", 4880, "hislip0"
@@ -27,6 +28,7 @@ COMMAND, "MLT_IV_PARALLEL_MEAS", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "並列測定結果一覧", ""
 ,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Param_Set, "MLT_IV_PARALLEL_MEAS", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Judge, EQU, "$TRIG_BEFORE$", "ON", #DO_QUERY#

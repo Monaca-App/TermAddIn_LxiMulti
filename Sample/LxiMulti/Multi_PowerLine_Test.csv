@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Term Macro Script (LxiMulti)
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象構成: LxiMulti - 電源＋電子負荷＋パワーメータ 電源効率並列試験ライン
 ; ==============================================================================
 TITLE, "LxiMulti - 電源＋電子負荷＋パワーメータ 電源効率並列試験ライン"
@@ -10,6 +10,7 @@ COMMAND, "MLT_PWR_INIT"
 ,PARAM, "IP2", Text, "機器2接続先IP", "127.0.0.1"
 ,PARAM, "IP3", Text, "機器3接続先IP", "127.0.0.1"
 ,PARAM, "INIT_CMD", List, "一括初期化コマンド", "*CLS", "*RST;*CLS"
+
 ,SEQUENCE, 10, LxiMulti_Add, "PSU1", "LxiRaw", "$IP1$", 5025, ""
 ,SEQUENCE, 20, LxiMulti_Add, "LOAD1", "LxiRaw", "$IP2$", 5026, ""
 ,SEQUENCE, 30, LxiMulti_Add, "PWR1", "LxiRaw", "$IP3$", 5027, ""
@@ -27,6 +28,7 @@ COMMAND, "MLT_PWR_PARALLEL_MEAS", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "並列測定結果一覧", ""
 ,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Param_Set, "MLT_PWR_PARALLEL_MEAS", "0", "LOOP_CNT"
 ,SEQUENCE, #LOOP_START#, Judge, EQU, "$TRIG_BEFORE$", "ON", #DO_QUERY#

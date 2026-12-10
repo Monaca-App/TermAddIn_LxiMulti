@@ -65,3 +65,9 @@
 - [ ] 測定ループコマンドで `COUNT` / `INTERVAL` / `TIMESTAMP_EN` に対応し、一時 `Work` 変数（`RAW_VAL`）＋`Set_Data` で回数分の行とタイムスタンプを蓄積出力し、終了時に `Time_Stamp, false` へ復帰しているか
 - [ ] `Multi_PowerLine_Test.csv` が **Shift-JIS (CP932) / CRLF** で保存されているか
 - [ ] 対向シミュレータプロファイル `Multi_PowerLine_Test.temu.xml` が **UTF-8 with BOM / CRLF** で作成され、`Multi_PowerLine_Test.csv` の全コマンドに応答できるか
+
+## 第5節：実機レス実行・再現手順（TermEmulator 連携）
+
+1. TermEmulator.exe を起動し、同梱の Multi_PowerLine_Test.temu.xml を読み込んで仮想チャネルを開始します。
+2. Excel で Multi_PowerLine_Test.xlsx を開き、使い方 シートの [Term 起動] ボタンから Multi_PowerLine_Test.csv を読み込みます。
+3. Sheet1 の [START]（C2:C3）または各ステップの [実行]（C 列）をクリックし、実機なしで送受信・応答解析および結果出力が正常完了することを確認します。
