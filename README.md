@@ -86,7 +86,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **LXI マルチ機器�
 
 ## 📦 同梱サンプル資材（`Sample/LxiMulti/`）
 
-実機なしで即座に動作確認できる **4 点セット（Shift-JIS CSV マクロ・ActiveX ボタン付き Excel ブック・TermEmulator プロファイル・AI 自動生成プロンプト）** を全 3 構成分、および生成手順をまとめた指示書を **`Sample/LxiMulti/`** に同梱しています（インストール時は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\LXI\LxiMulti\` へ配置されます）。
+実機なしで即座に動作確認できる **4 点セット（Shift-JIS CSV マクロ・実行ボタン付き Excel ブック（ActiveX 非依存）・TermEmulator プロファイル・AI 自動生成プロンプト）** を全 3 構成分、および生成手順をまとめた指示書を **`Sample/LxiMulti/`** に同梱しています（インストール時は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\LXI\LxiMulti\` へ配置されます）。
 
 | 対象構成 | サンプルマクロ（CSV） | Excel サンプルブック | TermEmulator プロファイル | AI 自動生成プロンプト |
 | :--- | :--- | :--- | :--- | :--- |
@@ -166,7 +166,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **LXI マルチ機器�
 | **週額サブスクリプション**<br>週単位で手軽に利用できるプランです。短期評価や単発テストにおすすめです。 | **¥1,000** / 週 | [👉 週額プランに申し込む](https://stripe-license-generator.y-nakai-5a3.workers.dev/?target=lximulti) |
 
 * ※ **ライセンスファイル名**: `TermAddIn_LxiMulti.License`
-* ※ **同梱サンプル**: サンプル CSV（`*.csv`）・生成 AI プロンプト（`*_prompt.md`）・ActiveX ボタン付き Excel サンプルブック（`*.xlsx`）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 3 構成）を標準同梱しています。
+* ※ **同梱サンプル**: サンプル CSV（`*.csv`）・生成 AI プロンプト（`*_prompt.md`）・実行ボタン付き Excel サンプルブック（`*.xlsx`・ActiveX 非依存）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 3 構成）を標準同梱しています。
 * ※ **推奨配置先**: `%USERPROFILE%\Desktop\Monaca\License\TermAddIn_LxiMulti.License`（または `%USERPROFILE%\Desktop\Monaca\TermAddIn_LxiMulti.License`、`TermEmulator` 対応仮想スレーブと相互共用可能）
 * ※ **ライセンス形態**: 1 ユーザー / 1 PC（ノードロック方式：`PC名` および `ログインユーザー名` に紐づけ。ご購入前の `whoami` 確認手順は [TermAddIn 本体 README](https://github.com/Monaca-App/TermAddIn) をご参照ください）
 
